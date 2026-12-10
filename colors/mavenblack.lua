@@ -74,7 +74,7 @@ local editor = {
     SpecialKey = { fg = p.base03 },
     Conceal = { fg = p.base03 },
     QuickFixLine = { bg = p.base01 },
-    Directory = { fg = p.base0D },
+    Directory = { fg = p.base0D, underline = false, undercurl = false },
     Title = { fg = p.base0D, bold = true },
     Question = { fg = p.base0B },
     MoreMsg = { fg = p.base0B },
@@ -119,7 +119,7 @@ local syntax = {
     Delimiter = { fg = p.base05 },
     Error = { fg = p.base08 },
     Todo = { fg = p.base0A, bold = true },
-    Underlined = { underline = true },
+    Underlined = { underline = false },
     Ignore = { fg = p.base03 },
 }
 for group, spec in pairs(syntax) do
@@ -187,7 +187,7 @@ local diagnostics = {
     LspDiagnosticsDefaultHint = p.base03,
 }
 for group, color in pairs(diagnostics) do
-    hi(group, { fg = color, underline = true })
+    hi(group, { fg = color, underline = false })
 end
 hi("DiagnosticSignError", { fg = p.base08 })
 hi("DiagnosticSignWarn", { fg = p.base09 })
@@ -197,6 +197,26 @@ hi("DiagnosticVirtualTextError", { fg = p.base08, bg = p.base01 })
 hi("DiagnosticVirtualTextWarn", { fg = p.base09, bg = p.base01 })
 hi("DiagnosticVirtualTextInfo", { fg = p.base0D, bg = p.base01 })
 hi("DiagnosticVirtualTextHint", { fg = p.base03, bg = p.base01 })
+hi("DiagnosticUnderlineError", { underline = false, undercurl = false, sp = p.base08 })
+hi("DiagnosticUnderlineWarn", { underline = false, undercurl = false, sp = p.base09 })
+hi("DiagnosticUnderlineInfo", { underline = false, undercurl = false, sp = p.base0D })
+hi("DiagnosticUnderlineHint", { underline = false, undercurl = false, sp = p.base03 })
+hi("DiagnosticUnderlineOk", { underline = false, undercurl = false, sp = p.base0B })
+
+-- File tree icons should remain clean even when a plugin links them to a
+-- generic group that carries text decoration.
+for _, group in ipairs({
+    "NvimTreeFolderIcon",
+    "NvimTreeOpenedFolderIcon",
+    "NvimTreeRootFolder",
+    "NvimTreeFileIcon",
+    "NvimTreeSpecialFile",
+    "NvimTreeImageFile",
+    "NeoTreeDirectoryIcon",
+    "NeoTreeFileIcon",
+}) do
+    hi(group, { fg = p.base0D, underline = false, undercurl = false })
+end
 
 hi("DiffAdd", { fg = p.base0B, bg = p.base01 })
 hi("DiffChange", { fg = p.base09, bg = p.base01 })
